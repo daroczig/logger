@@ -24,7 +24,7 @@ test_that("glue works", {
     formatter = formatter_glue,
     appender = appender_void,
   )
-  expect_snapshot(formatter_glue("malformed {"), error = TRUE)
+  expect_snapshot(formatter_glue("malformed {"), error = TRUE, transform = transform_str_indent)
   expect_no_error(formatter_glue("malformed {{"))
 
   ## nolint start
@@ -37,7 +37,7 @@ test_that("glue works", {
 
 test_that("glue gives informative error if message contains curlies", {
   local_test_logger(formatter = formatter_glue)
-  expect_snapshot(log_info("hi{"), error = TRUE)
+  expect_snapshot(log_info("hi{"), error = TRUE, transform = transform_str_indent)
 })
 
 test_that("glue_safe works", {
@@ -54,7 +54,7 @@ test_that("glue_safe works", {
   f <- function() log_info("Hi {a}")
   expect_output(f(), "43")
 
-  expect_snapshot(error = TRUE, {
+  expect_snapshot(error = TRUE, transform = transform_str_indent, {
     formatter_glue_safe("Hi {42}")
     formatter_glue_safe("malformed {")
   })
