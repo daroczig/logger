@@ -120,6 +120,37 @@ test_that("built in variables: namespace", {
   expect_output(log_info("bar", namespace = "foo"), "global")
 })
 
+test_that("unnamed top level environment falls back to global namespace", {
+  local_test_logger(layout = layout_glue_generator("{ns} {msg}"))
+
+  ## environments with a .packageName variable are their own top level env
+  env <- new.env()
+  env$.packageName <- "mypkg"
+  expect_output(eval(quote(log_info("hi")), env), "global hi")
+
+  ## sys.source() sets the topLevelEnvironment option to the target env
+  f <- withr::local_tempfile(lines = 'log_info("hi")')
+  expect_output(sys.source(f, envir = new.env(parent = environment())), "global hi")
+})
+
+test_that("empty namespace name falls back to global", {
+  local_test_logger(WARN, layout = layout_glue_generator("{ans} {msg}"))
+  expect_equal(fallback_namespace(""), "global")
+  expect_output(log_warn("hi", namespace = ""), "global hi")
+  expect_output(log_info("hi", namespace = ""), NA)
+  expect_equal(log_threshold(namespace = ""), WARN)
+  expect_equal(log_indices(namespace = ""), 1)
+
+  ## setters write to the global namespace
+  log_threshold(ERROR, namespace = "")
+  expect_equal(log_threshold(), ERROR)
+  expect_false("" %in% log_namespaces())
+  log_appender(appender_stdout, namespace = "", index = 2)
+  expect_equal(log_indices(), 2)
+  delete_logger_index(namespace = "", index = 2)
+  expect_equal(log_indices(), 1)
+})
+
 test_that("print.level", {
   expect_equal(capture.output(print(INFO)), "Log level: INFO")
 })

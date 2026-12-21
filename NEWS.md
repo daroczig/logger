@@ -1,6 +1,7 @@
 # logger (development version)
 
 * `log_with_separator()` now correctly evaluates in the caller environment, so it behaves as expected when wrapped in a function call. (#245)
+* Logging from an unnamed top level environment (e.g. via `sys.source()`) no longer fails, but falls back to the global namespace (fix #246, @jimhester)
 
 # logger 0.4.3 (2026-08-23)
 
