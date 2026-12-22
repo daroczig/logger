@@ -45,3 +45,8 @@ eval_outside <- function(...) {
 function_that_fails <- function() {
   stop("I'm failing")
 }
+
+# The indentation of str() output (included in some error messages) differs across R versions
+transform_str_indent <- function(lines) {
+  sub("^\\s+chr ", "chr ", lines)
+}

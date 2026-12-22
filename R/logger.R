@@ -108,11 +108,12 @@ logger <- function(threshold, formatter, layout, appender) {
 
 
 #' Checks if provided namespace exists and falls back to global if not
+#' (including empty namespace names, e.g. from unnamed top level environments)
 #' @param namespace string
 #' @return string
 #' @noRd
 fallback_namespace <- function(namespace) {
-  if (!exists(namespace, envir = namespaces, inherits = FALSE)) {
+  if (!nzchar(namespace) || !exists(namespace, envir = namespaces, inherits = FALSE)) {
     namespace <- "global"
   }
   namespace
@@ -129,6 +130,11 @@ log_config_setter <- function(name, value, namespace = "global", index = 1) {
       log_config_setter(name, value, ns, index)
     }
     return(invisible())
+  }
+
+  ## empty namespace names (e.g. from unnamed top level environments) map to global
+  if (!nzchar(namespace)) {
+    namespace <- "global"
   }
 
   configs <- get(fallback_namespace(namespace), envir = namespaces)
@@ -162,6 +168,10 @@ log_config_setter <- function(name, value, namespace = "global", index = 1) {
 #' @inheritParams log_threshold
 #' @export
 delete_logger_index <- function(namespace = "global", index) {
+  ## empty namespace names (e.g. from unnamed top level environments) map to global
+  if (!nzchar(namespace)) {
+    namespace <- "global"
+  }
   configs <- get(fallback_namespace(namespace), envir = namespaces)
   if (index > length(configs)) {
     stop(sprintf("%s namespace has only %i indexes", namespace, length(configs)))
@@ -279,10 +289,7 @@ log_appender <- function(appender = NULL, namespace = "global", index = 1) {
 #'   a custom string
 get_logger_definitions <- function(namespace = NA_character_, .topenv = parent.frame()) {
   namespace <- ifelse(is.na(namespace), top_env_name(.topenv), namespace)
-  if (!exists(namespace, envir = namespaces, inherits = FALSE)) {
-    namespace <- "global"
-  }
-  get(namespace, envir = getFromNamespace("namespaces", "logger"))
+  get(fallback_namespace(namespace), envir = getFromNamespace("namespaces", "logger"))
 }
 
 
@@ -348,10 +355,10 @@ log_indices <- function(namespace = "global") {
 log_level <- function(level, ..., namespace = NA_character_,
                       .logcall = sys.call(), .topcall = sys.call(-1),
                       .topenv = parent.frame(), .timestamp = Sys.time()) {
-  ## guess namespace
+  ## guess namespace (unnamed top level environments, e.g. from sys.source, fall back to global)
   if (is.na(namespace)) {
     topenv <- top_env_name(.topenv)
-    namespace <- ifelse(topenv == "R_GlobalEnv", "global", topenv)
+    namespace <- ifelse(topenv %in% c("R_GlobalEnv", ""), "global", topenv)
   }
 
   definitions <- get_logger_definitions(namespace, .topenv = .topenv)

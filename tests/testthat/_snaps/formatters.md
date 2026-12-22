@@ -6,7 +6,7 @@
       Error in `h()`:
       ! `glue` failed in `formatter_glue` on:
       
-       chr "malformed {"
+      chr "malformed {"
       
       Raw error message:
       
@@ -22,7 +22,7 @@
       Error in `h()`:
       ! `glue` failed in `formatter_glue` on:
       
-       chr "hi{"
+      chr "hi{"
       
       Raw error message:
       
@@ -38,7 +38,7 @@
       Error in `value[[3L]]()`:
       ! `glue_safe` failed in `formatter_glue_safe` on:
       
-        chr "Hi {42}" 
+      chr "Hi {42}" 
       
       Raw error message:
       
@@ -51,7 +51,7 @@
       Error in `value[[3L]]()`:
       ! `glue_safe` failed in `formatter_glue_safe` on:
       
-        chr "malformed {" 
+      chr "malformed {" 
       
       Raw error message:
       
