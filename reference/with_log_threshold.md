@@ -36,7 +36,7 @@ with_log_threshold(
 ``` r
 log_threshold(TRACE)
 log_trace("Logging everything!")
-#> TRACE [2026-09-09 13:09:01] Logging everything!
+#> TRACE [2026-12-22 09:23:22] Logging everything!
 x <- with_log_threshold(
   {
     log_info("Now we are temporarily suppressing eg INFO messages")
@@ -47,10 +47,10 @@ x <- with_log_threshold(
   },
   threshold = WARN
 )
-#> WARN [2026-09-09 13:09:01] WARN
-#> ERROR [2026-09-09 13:09:01] ERROR
+#> WARN [2026-12-22 09:23:22] WARN
+#> ERROR [2026-12-22 09:23:22] ERROR
 x
 #> [1] 42
 log_trace("DONE")
-#> TRACE [2026-09-09 13:09:01] DONE
+#> TRACE [2026-12-22 09:23:22] DONE
 ```

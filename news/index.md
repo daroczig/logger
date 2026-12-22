@@ -6,6 +6,11 @@
   now correctly evaluates in the caller environment, so it behaves as
   expected when wrapped in a function call.
   ([\#245](https://github.com/daroczig/logger/issues/245))
+- Logging from an unnamed top level environment (e.g. via
+  [`sys.source()`](https://rdrr.io/r/base/sys.source.html)) no longer
+  fails, but falls back to the global namespace (fix
+  [\#246](https://github.com/daroczig/logger/issues/246),
+  [@jimhester](https://github.com/jimhester))
 
 ## logger 0.4.3 (2026-08-23)
 

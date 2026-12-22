@@ -57,9 +57,9 @@ example_layout <- layout_glue_generator(
   format = "{node}/{pid}/{ns}/{ans}/{topenv}/{fn} {time} {level}: {msg}"
 )
 example_layout(INFO, "try {runif(1)}")
-#> runnervmejwal/8343/NA/global/R_GlobalEnv/eval 2026-09-09 13:08:55.095006 INFO: try {runif(1)}
+#> runnervmee2he/6766/NA/global/R_GlobalEnv/eval 2026-12-22 09:23:16.598643 INFO: try {runif(1)}
 
 log_layout(example_layout)
 log_info("try {runif(1)}")
-#> runnervmejwal/8343/global/global/R_GlobalEnv/eval 2026-09-09 13:08:55.09691 INFO: try 0.0807501375675201
+#> runnervmee2he/6766/global/global/R_GlobalEnv/eval 2026-12-22 09:23:16.600051 INFO: try 0.0807501375675201
 ```
