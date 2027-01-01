@@ -120,7 +120,7 @@ and the actual call etc.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $time</span></span>
-<span><span class="co">#&gt; [1] "2026-12-22 09:23:23 UTC"</span></span>
+<span><span class="co">#&gt; [1] "2027-01-01 23:45:50 UTC"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $levelr</span></span>
 <span><span class="co">#&gt; Log level: INFO</span></span>
@@ -129,7 +129,7 @@ and the actual call etc.</p>
 <span><span class="co">#&gt; [1] "INFO"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $pid</span></span>
-<span><span class="co">#&gt; [1] 9541</span></span>
+<span><span class="co">#&gt; [1] 9288</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $r_version</span></span>
 <span><span class="co">#&gt; [1] "4.6.2"</span></span>
@@ -138,7 +138,7 @@ and the actual call etc.</p>
 <span><span class="co">#&gt; [1] NA</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $node</span></span>
-<span><span class="co">#&gt; [1] "runnervmee2he"</span></span>
+<span><span class="co">#&gt; [1] "ip-10-0-142-146"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $arch</span></span>
 <span><span class="co">#&gt; [1] "x86_64"</span></span>
@@ -147,10 +147,10 @@ and the actual call etc.</p>
 <span><span class="co">#&gt; [1] "Linux"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $os_release</span></span>
-<span><span class="co">#&gt; [1] "7.0.0-1024-azure"</span></span>
+<span><span class="co">#&gt; [1] "7.0.0-1021-aws"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $os_version</span></span>
-<span><span class="co">#&gt; [1] "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026"</span></span>
+<span><span class="co">#&gt; [1] "#22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $user</span></span>
 <span><span class="co">#&gt; [1] "runner"</span></span></code></pre></div>
@@ -169,7 +169,7 @@ requests with lower log level will be thrown away</p>
 <span><span class="va">ERROR</span> <span class="op">&lt;=</span> <span class="va">INFO</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span><span class="fu"><a href="../reference/log_level.html">log_error</a></span><span class="op">(</span><span class="st">"Oops"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; ERROR [2026-12-22 09:23:23] Oops</span></span></code></pre></div>
+<span><span class="co">#&gt; ERROR [2027-01-01 23:45:50] Oops</span></span></code></pre></div>
 </li>
 <li>
 <p><code>formatter</code> function, which takes R objects and
@@ -214,7 +214,7 @@ in the <code>global</code> namespace):</p>
 <span><span class="fu"><a href="../reference/log_appender.html">log_appender</a></span><span class="op">(</span><span class="va">appender_stdout</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/log_level.html">log_debug</a></span><span class="op">(</span><span class="st">"I am a low level log message that will not be printed with a high log level threshold"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/log_level.html">log_warn</a></span><span class="op">(</span><span class="st">"I am a higher level log message that is very likely to be printed"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; WARN [2026-12-22 09:23:24] I am a higher level log message that is very likely to be printed</span></span></code></pre></div>
+<span><span class="co">#&gt; WARN [2027-01-01 23:45:50] I am a higher level log message that is very likely to be printed</span></span></code></pre></div>
 <p>Note, that all <code>logger</code> definitions and requests are tied
 to a logging namespace, and one log request might trigger multiple
 <code>logger</code> definitions as well (stacking). Find more

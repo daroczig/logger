@@ -71,19 +71,19 @@ t <- tempfile()
 log_appender(appender_file(t))
 for (i in 1:25) log_info(i)
 readLines(t)
-#>  [1] "INFO [2026-12-22 09:23:11] 1"  "INFO [2026-12-22 09:23:11] 2" 
-#>  [3] "INFO [2026-12-22 09:23:11] 3"  "INFO [2026-12-22 09:23:11] 4" 
-#>  [5] "INFO [2026-12-22 09:23:11] 5"  "INFO [2026-12-22 09:23:11] 6" 
-#>  [7] "INFO [2026-12-22 09:23:11] 7"  "INFO [2026-12-22 09:23:11] 8" 
-#>  [9] "INFO [2026-12-22 09:23:11] 9"  "INFO [2026-12-22 09:23:11] 10"
-#> [11] "INFO [2026-12-22 09:23:11] 11" "INFO [2026-12-22 09:23:11] 12"
-#> [13] "INFO [2026-12-22 09:23:11] 13" "INFO [2026-12-22 09:23:11] 14"
-#> [15] "INFO [2026-12-22 09:23:11] 15" "INFO [2026-12-22 09:23:11] 16"
-#> [17] "INFO [2026-12-22 09:23:11] 17" "INFO [2026-12-22 09:23:11] 18"
-#> [19] "INFO [2026-12-22 09:23:11] 19" "INFO [2026-12-22 09:23:11] 20"
-#> [21] "INFO [2026-12-22 09:23:11] 21" "INFO [2026-12-22 09:23:11] 22"
-#> [23] "INFO [2026-12-22 09:23:11] 23" "INFO [2026-12-22 09:23:11] 24"
-#> [25] "INFO [2026-12-22 09:23:11] 25"
+#>  [1] "INFO [2027-01-01 23:45:37] 1"  "INFO [2027-01-01 23:45:37] 2" 
+#>  [3] "INFO [2027-01-01 23:45:37] 3"  "INFO [2027-01-01 23:45:37] 4" 
+#>  [5] "INFO [2027-01-01 23:45:37] 5"  "INFO [2027-01-01 23:45:37] 6" 
+#>  [7] "INFO [2027-01-01 23:45:37] 7"  "INFO [2027-01-01 23:45:37] 8" 
+#>  [9] "INFO [2027-01-01 23:45:37] 9"  "INFO [2027-01-01 23:45:37] 10"
+#> [11] "INFO [2027-01-01 23:45:37] 11" "INFO [2027-01-01 23:45:37] 12"
+#> [13] "INFO [2027-01-01 23:45:37] 13" "INFO [2027-01-01 23:45:37] 14"
+#> [15] "INFO [2027-01-01 23:45:37] 15" "INFO [2027-01-01 23:45:37] 16"
+#> [17] "INFO [2027-01-01 23:45:37] 17" "INFO [2027-01-01 23:45:37] 18"
+#> [19] "INFO [2027-01-01 23:45:37] 19" "INFO [2027-01-01 23:45:37] 20"
+#> [21] "INFO [2027-01-01 23:45:37] 21" "INFO [2027-01-01 23:45:37] 22"
+#> [23] "INFO [2027-01-01 23:45:37] 23" "INFO [2027-01-01 23:45:37] 24"
+#> [25] "INFO [2027-01-01 23:45:37] 25"
 
 ## ##########################################################################
 ## more complex example of logging to file
@@ -101,81 +101,81 @@ log_appender(appender_file(f, max_lines = 3, max_files = 5L))
 log_threshold(TRACE, namespace = ".logger")
 ## log 25 messages
 for (i in 1:25) log_info(i)
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 1' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 2' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 3' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] lines: 3, max_lines: 3, bytes: 87, max_bytes: Inf
-#> TRACE [2026-12-22 09:23:11] lines >= max_lines || bytes >= max_bytes: TRUE
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log to /tmp/RtmpzXjyyX/file1a6e39499921/log.1
-#> TRACE [2026-12-22 09:23:11] killing the main file: /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 4' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 5' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 6' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] lines: 3, max_lines: 3, bytes: 87, max_bytes: Inf
-#> TRACE [2026-12-22 09:23:11] lines >= max_lines || bytes >= max_bytes: TRUE
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.1 to /tmp/RtmpzXjyyX/file1a6e39499921/log.2
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log to /tmp/RtmpzXjyyX/file1a6e39499921/log.1
-#> TRACE [2026-12-22 09:23:11] killing the main file: /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 7' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 8' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 9' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] lines: 3, max_lines: 3, bytes: 87, max_bytes: Inf
-#> TRACE [2026-12-22 09:23:11] lines >= max_lines || bytes >= max_bytes: TRUE
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.2 to /tmp/RtmpzXjyyX/file1a6e39499921/log.3
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.1 to /tmp/RtmpzXjyyX/file1a6e39499921/log.2
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log to /tmp/RtmpzXjyyX/file1a6e39499921/log.1
-#> TRACE [2026-12-22 09:23:11] killing the main file: /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 10' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 11' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 12' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
-#> TRACE [2026-12-22 09:23:11] lines >= max_lines || bytes >= max_bytes: TRUE
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.3 to /tmp/RtmpzXjyyX/file1a6e39499921/log.4
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.2 to /tmp/RtmpzXjyyX/file1a6e39499921/log.3
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.1 to /tmp/RtmpzXjyyX/file1a6e39499921/log.2
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log to /tmp/RtmpzXjyyX/file1a6e39499921/log.1
-#> TRACE [2026-12-22 09:23:11] killing the main file: /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 13' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 14' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 15' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
-#> TRACE [2026-12-22 09:23:11] lines >= max_lines || bytes >= max_bytes: TRUE
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.3 to /tmp/RtmpzXjyyX/file1a6e39499921/log.4
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.2 to /tmp/RtmpzXjyyX/file1a6e39499921/log.3
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.1 to /tmp/RtmpzXjyyX/file1a6e39499921/log.2
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log to /tmp/RtmpzXjyyX/file1a6e39499921/log.1
-#> TRACE [2026-12-22 09:23:11] killing the main file: /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 16' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 17' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 18' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
-#> TRACE [2026-12-22 09:23:11] lines >= max_lines || bytes >= max_bytes: TRUE
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.3 to /tmp/RtmpzXjyyX/file1a6e39499921/log.4
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.2 to /tmp/RtmpzXjyyX/file1a6e39499921/log.3
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.1 to /tmp/RtmpzXjyyX/file1a6e39499921/log.2
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log to /tmp/RtmpzXjyyX/file1a6e39499921/log.1
-#> TRACE [2026-12-22 09:23:11] killing the main file: /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 19' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 20' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 21' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
-#> TRACE [2026-12-22 09:23:11] lines >= max_lines || bytes >= max_bytes: TRUE
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.3 to /tmp/RtmpzXjyyX/file1a6e39499921/log.4
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.2 to /tmp/RtmpzXjyyX/file1a6e39499921/log.3
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.1 to /tmp/RtmpzXjyyX/file1a6e39499921/log.2
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log to /tmp/RtmpzXjyyX/file1a6e39499921/log.1
-#> TRACE [2026-12-22 09:23:11] killing the main file: /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 22' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 23' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 24' to /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
-#> TRACE [2026-12-22 09:23:11] lines >= max_lines || bytes >= max_bytes: TRUE
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.3 to /tmp/RtmpzXjyyX/file1a6e39499921/log.4
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.2 to /tmp/RtmpzXjyyX/file1a6e39499921/log.3
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log.1 to /tmp/RtmpzXjyyX/file1a6e39499921/log.2
-#> TRACE [2026-12-22 09:23:11] renaming /tmp/RtmpzXjyyX/file1a6e39499921/log to /tmp/RtmpzXjyyX/file1a6e39499921/log.1
-#> TRACE [2026-12-22 09:23:11] killing the main file: /tmp/RtmpzXjyyX/file1a6e39499921/log
-#> TRACE [2026-12-22 09:23:11] logging 'INFO [2026-12-22 09:23:11] 25' to /tmp/RtmpzXjyyX/file1a6e39499921/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 1' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 2' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 3' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] lines: 3, max_lines: 3, bytes: 87, max_bytes: Inf
+#> TRACE [2027-01-01 23:45:37] lines >= max_lines || bytes >= max_bytes: TRUE
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log to /tmp/RtmpA8zv6P/file19753e3c46ee/log.1
+#> TRACE [2027-01-01 23:45:37] killing the main file: /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 4' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 5' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 6' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] lines: 3, max_lines: 3, bytes: 87, max_bytes: Inf
+#> TRACE [2027-01-01 23:45:37] lines >= max_lines || bytes >= max_bytes: TRUE
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.1 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.2
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log to /tmp/RtmpA8zv6P/file19753e3c46ee/log.1
+#> TRACE [2027-01-01 23:45:37] killing the main file: /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 7' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 8' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 9' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] lines: 3, max_lines: 3, bytes: 87, max_bytes: Inf
+#> TRACE [2027-01-01 23:45:37] lines >= max_lines || bytes >= max_bytes: TRUE
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.2 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.3
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.1 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.2
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log to /tmp/RtmpA8zv6P/file19753e3c46ee/log.1
+#> TRACE [2027-01-01 23:45:37] killing the main file: /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 10' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 11' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 12' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
+#> TRACE [2027-01-01 23:45:37] lines >= max_lines || bytes >= max_bytes: TRUE
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.3 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.4
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.2 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.3
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.1 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.2
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log to /tmp/RtmpA8zv6P/file19753e3c46ee/log.1
+#> TRACE [2027-01-01 23:45:37] killing the main file: /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 13' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 14' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 15' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
+#> TRACE [2027-01-01 23:45:37] lines >= max_lines || bytes >= max_bytes: TRUE
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.3 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.4
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.2 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.3
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.1 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.2
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log to /tmp/RtmpA8zv6P/file19753e3c46ee/log.1
+#> TRACE [2027-01-01 23:45:37] killing the main file: /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 16' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 17' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 18' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
+#> TRACE [2027-01-01 23:45:37] lines >= max_lines || bytes >= max_bytes: TRUE
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.3 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.4
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.2 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.3
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.1 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.2
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log to /tmp/RtmpA8zv6P/file19753e3c46ee/log.1
+#> TRACE [2027-01-01 23:45:37] killing the main file: /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 19' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 20' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 21' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
+#> TRACE [2027-01-01 23:45:37] lines >= max_lines || bytes >= max_bytes: TRUE
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.3 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.4
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.2 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.3
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.1 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.2
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log to /tmp/RtmpA8zv6P/file19753e3c46ee/log.1
+#> TRACE [2027-01-01 23:45:37] killing the main file: /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 22' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 23' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 24' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] lines: 3, max_lines: 3, bytes: 90, max_bytes: Inf
+#> TRACE [2027-01-01 23:45:37] lines >= max_lines || bytes >= max_bytes: TRUE
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.3 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.4
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.2 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.3
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log.1 to /tmp/RtmpA8zv6P/file19753e3c46ee/log.2
+#> TRACE [2027-01-01 23:45:37] renaming /tmp/RtmpA8zv6P/file19753e3c46ee/log to /tmp/RtmpA8zv6P/file19753e3c46ee/log.1
+#> TRACE [2027-01-01 23:45:37] killing the main file: /tmp/RtmpA8zv6P/file19753e3c46ee/log
+#> TRACE [2027-01-01 23:45:37] logging 'INFO [2027-01-01 23:45:37] 25' to /tmp/RtmpA8zv6P/file19753e3c46ee/log
 
 ## see what was logged
 lapply(list.files(t, full.names = TRUE), function(t) {
@@ -183,28 +183,28 @@ lapply(list.files(t, full.names = TRUE), function(t) {
   cat(readLines(t), sep = "\n")
 })
 #> 
-#> ## /tmp/RtmpzXjyyX/file1a6e39499921/log 
-#> INFO [2026-12-22 09:23:11] 25
+#> ## /tmp/RtmpA8zv6P/file19753e3c46ee/log 
+#> INFO [2027-01-01 23:45:37] 25
 #> 
-#> ## /tmp/RtmpzXjyyX/file1a6e39499921/log.1 
-#> INFO [2026-12-22 09:23:11] 22
-#> INFO [2026-12-22 09:23:11] 23
-#> INFO [2026-12-22 09:23:11] 24
+#> ## /tmp/RtmpA8zv6P/file19753e3c46ee/log.1 
+#> INFO [2027-01-01 23:45:37] 22
+#> INFO [2027-01-01 23:45:37] 23
+#> INFO [2027-01-01 23:45:37] 24
 #> 
-#> ## /tmp/RtmpzXjyyX/file1a6e39499921/log.2 
-#> INFO [2026-12-22 09:23:11] 19
-#> INFO [2026-12-22 09:23:11] 20
-#> INFO [2026-12-22 09:23:11] 21
+#> ## /tmp/RtmpA8zv6P/file19753e3c46ee/log.2 
+#> INFO [2027-01-01 23:45:37] 19
+#> INFO [2027-01-01 23:45:37] 20
+#> INFO [2027-01-01 23:45:37] 21
 #> 
-#> ## /tmp/RtmpzXjyyX/file1a6e39499921/log.3 
-#> INFO [2026-12-22 09:23:11] 16
-#> INFO [2026-12-22 09:23:11] 17
-#> INFO [2026-12-22 09:23:11] 18
+#> ## /tmp/RtmpA8zv6P/file19753e3c46ee/log.3 
+#> INFO [2027-01-01 23:45:37] 16
+#> INFO [2027-01-01 23:45:37] 17
+#> INFO [2027-01-01 23:45:37] 18
 #> 
-#> ## /tmp/RtmpzXjyyX/file1a6e39499921/log.4 
-#> INFO [2026-12-22 09:23:11] 13
-#> INFO [2026-12-22 09:23:11] 14
-#> INFO [2026-12-22 09:23:11] 15
+#> ## /tmp/RtmpA8zv6P/file19753e3c46ee/log.4 
+#> INFO [2027-01-01 23:45:37] 13
+#> INFO [2027-01-01 23:45:37] 14
+#> INFO [2027-01-01 23:45:37] 15
 #> [[1]]
 #> NULL
 #> 

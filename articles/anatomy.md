@@ -48,7 +48,7 @@ To make a successful log record, `logger` requires the below components:
   #> 
   #> 
   #> $time
-  #> [1] "2026-12-22 09:23:23 UTC"
+  #> [1] "2027-01-01 23:45:50 UTC"
   #> 
   #> $levelr
   #> Log level: INFO
@@ -57,7 +57,7 @@ To make a successful log record, `logger` requires the below components:
   #> [1] "INFO"
   #> 
   #> $pid
-  #> [1] 9541
+  #> [1] 9288
   #> 
   #> $r_version
   #> [1] "4.6.2"
@@ -66,7 +66,7 @@ To make a successful log record, `logger` requires the below components:
   #> [1] NA
   #> 
   #> $node
-  #> [1] "runnervmee2he"
+  #> [1] "ip-10-0-142-146"
   #> 
   #> $arch
   #> [1] "x86_64"
@@ -75,10 +75,10 @@ To make a successful log record, `logger` requires the below components:
   #> [1] "Linux"
   #> 
   #> $os_release
-  #> [1] "7.0.0-1024-azure"
+  #> [1] "7.0.0-1021-aws"
   #> 
   #> $os_version
-  #> [1] "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026"
+  #> [1] "#22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026"
   #> 
   #> $user
   #> [1] "runner"
@@ -97,7 +97,7 @@ To make a successful log record, `logger` requires the below components:
     ERROR <= INFO
     #> [1] TRUE
     log_error("Oops")
-    #> ERROR [2026-12-22 09:23:23] Oops
+    #> ERROR [2027-01-01 23:45:50] Oops
     ```
 
   - `formatter` function, which takes R objects and converts those into
@@ -147,7 +147,7 @@ log_layout(layout_simple)
 log_appender(appender_stdout)
 log_debug("I am a low level log message that will not be printed with a high log level threshold")
 log_warn("I am a higher level log message that is very likely to be printed")
-#> WARN [2026-12-22 09:23:24] I am a higher level log message that is very likely to be printed
+#> WARN [2027-01-01 23:45:50] I am a higher level log message that is very likely to be printed
 ```
 
 Note, that all `logger` definitions and requests are tied to a logging

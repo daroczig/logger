@@ -79,9 +79,9 @@ Other log_layouts:
 ``` r
 log_layout(layout_logging)
 log_info(42)
-#> 2026-12-22 09:23:16 INFO::42
+#> 2027-01-01 23:45:43 INFO::42
 log_info(42, namespace = "everything")
-#> 2026-12-22 09:23:16 INFO:everything:42
+#> 2027-01-01 23:45:43 INFO:everything:42
 
 if (FALSE) { # \dontrun{
 devtools::load_all(system.file("demo-packages/logger-tester-package", package = "logger"))

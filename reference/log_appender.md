@@ -41,21 +41,21 @@ Other log configutation functions:
 t <- tempfile()
 log_appender(appender_tee(t))
 log_info(42)
-#> INFO [2026-12-22 09:23:17] 42
+#> INFO [2027-01-01 23:45:43] 42
 log_info(43)
-#> INFO [2026-12-22 09:23:17] 43
+#> INFO [2027-01-01 23:45:43] 43
 log_info(44)
-#> INFO [2026-12-22 09:23:17] 44
+#> INFO [2027-01-01 23:45:43] 44
 readLines(t)
-#> [1] "INFO [2026-12-22 09:23:17] 42" "INFO [2026-12-22 09:23:17] 43"
-#> [3] "INFO [2026-12-22 09:23:17] 44"
+#> [1] "INFO [2027-01-01 23:45:43] 42" "INFO [2027-01-01 23:45:43] 43"
+#> [3] "INFO [2027-01-01 23:45:43] 44"
 
 ## poor man's tee by stacking loggers in the namespace
 t <- tempfile()
 log_appender(appender_stdout)
 log_appender(appender_file(t), index = 2)
 log_info(42)
-#> INFO [2026-12-22 09:23:17] 42
+#> INFO [2027-01-01 23:45:43] 42
 readLines(t)
-#> [1] "INFO [2026-12-22 09:23:17] 42"
+#> [1] "INFO [2027-01-01 23:45:43] 42"
 ```

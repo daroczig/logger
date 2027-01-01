@@ -50,26 +50,26 @@ log_with_separator(
 
 ``` r
 log_with_separator("An important message")
-#> INFO [2026-12-22 09:23:22] =====================================================
-#> INFO [2026-12-22 09:23:22] = An important message                              =
-#> INFO [2026-12-22 09:23:22] =====================================================
+#> INFO [2027-01-01 23:45:48] =====================================================
+#> INFO [2027-01-01 23:45:48] = An important message                              =
+#> INFO [2027-01-01 23:45:48] =====================================================
 log_with_separator("Some critical KPI down!!!", separator = "$")
-#> INFO [2026-12-22 09:23:22] $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-#> INFO [2026-12-22 09:23:22] $ Some critical KPI down!!!                         $
-#> INFO [2026-12-22 09:23:22] $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+#> INFO [2027-01-01 23:45:48] $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+#> INFO [2027-01-01 23:45:48] $ Some critical KPI down!!!                         $
+#> INFO [2027-01-01 23:45:48] $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 log_with_separator("This message is worth a {1e3} words")
-#> INFO [2026-12-22 09:23:22] =====================================================
-#> INFO [2026-12-22 09:23:22] = This message is worth a 1000 words                =
-#> INFO [2026-12-22 09:23:22] =====================================================
+#> INFO [2027-01-01 23:45:48] =====================================================
+#> INFO [2027-01-01 23:45:48] = This message is worth a 1000 words                =
+#> INFO [2027-01-01 23:45:48] =====================================================
 log_with_separator(paste(
   "A very important message with a bunch of extra words that will",
   "eventually wrap into a multi-line message for our quite nice demo :wow:"
 ))
-#> INFO [2026-12-22 09:23:22] =====================================================
-#> INFO [2026-12-22 09:23:22] = A very important message with a bunch of extra    =
-#> INFO [2026-12-22 09:23:22] = words that will eventually wrap into a            =
-#> INFO [2026-12-22 09:23:22] = multi-line message for our quite nice demo :wow:  =
-#> INFO [2026-12-22 09:23:22] =====================================================
+#> INFO [2027-01-01 23:45:48] =====================================================
+#> INFO [2027-01-01 23:45:48] = A very important message with a bunch of extra    =
+#> INFO [2027-01-01 23:45:48] = words that will eventually wrap into a            =
+#> INFO [2027-01-01 23:45:48] = multi-line message for our quite nice demo :wow:  =
+#> INFO [2027-01-01 23:45:48] =====================================================
 log_with_separator(
   paste(
     "A very important message with a bunch of extra words that will",
@@ -77,18 +77,18 @@ log_with_separator(
   ),
   width = 60
 )
-#> INFO [2026-12-22 09:23:22] =================================
-#> INFO [2026-12-22 09:23:22] = A very important message      =
-#> INFO [2026-12-22 09:23:22] = with a bunch of extra words   =
-#> INFO [2026-12-22 09:23:22] = that will eventually wrap     =
-#> INFO [2026-12-22 09:23:22] = into a multi-line message     =
-#> INFO [2026-12-22 09:23:22] = for our quite nice demo       =
-#> INFO [2026-12-22 09:23:22] = :wow:                         =
-#> INFO [2026-12-22 09:23:22] =================================
+#> INFO [2027-01-01 23:45:48] =================================
+#> INFO [2027-01-01 23:45:48] = A very important message      =
+#> INFO [2027-01-01 23:45:48] = with a bunch of extra words   =
+#> INFO [2027-01-01 23:45:48] = that will eventually wrap     =
+#> INFO [2027-01-01 23:45:48] = into a multi-line message     =
+#> INFO [2027-01-01 23:45:48] = for our quite nice demo       =
+#> INFO [2027-01-01 23:45:48] = :wow:                         =
+#> INFO [2027-01-01 23:45:48] =================================
 log_with_separator("Boo!", level = FATAL)
-#> FATAL [2026-12-22 09:23:22] ====================================================
-#> FATAL [2026-12-22 09:23:22] = Boo!                                             =
-#> FATAL [2026-12-22 09:23:22] ====================================================
+#> FATAL [2027-01-01 23:45:48] ====================================================
+#> FATAL [2027-01-01 23:45:48] = Boo!                                             =
+#> FATAL [2027-01-01 23:45:48] ====================================================
 log_layout(layout_blank)
 log_with_separator("Boo!", level = FATAL)
 #> ================================================================================
@@ -97,7 +97,7 @@ log_with_separator("Boo!", level = FATAL)
 logger <- layout_glue_generator(format = "{node}/{pid}/{namespace}/{fn} {time} {level}: {msg}")
 log_layout(logger)
 log_with_separator("Boo!", level = FATAL, width = 120)
-#> runnervmee2he/6766/global/eval 2026-12-22 09:23:22.362356 FATAL: =======================================================
-#> runnervmee2he/6766/global/log_with_separator 2026-12-22 09:23:22.362799 FATAL: = Boo!                                                =
-#> runnervmee2he/6766/global/eval 2026-12-22 09:23:22.363454 FATAL: =======================================================
+#> ip-10-0-142-146/6517/global/eval 2027-01-01 23:45:48.724112 FATAL: =====================================================
+#> ip-10-0-142-146/6517/global/log_with_separator 2027-01-01 23:45:48.724708 FATAL: = Boo!                                              =
+#> ip-10-0-142-146/6517/global/eval 2027-01-01 23:45:48.725645 FATAL: =====================================================
 ```

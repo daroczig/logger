@@ -87,19 +87,19 @@ Other log_layouts:
 log_layout(layout_glue_colors)
 log_threshold(TRACE)
 log_info("Starting the script...")
-#> INFO [2026-12-22 09:23:16] Starting the script...
+#> INFO [2027-01-01 23:45:42] Starting the script...
 log_debug("This is the second line")
-#> DEBUG [2026-12-22 09:23:16] This is the second line
+#> DEBUG [2027-01-01 23:45:42] This is the second line
 log_trace("That is being placed right after the first one.")
-#> TRACE [2026-12-22 09:23:16] That is being placed right after the first one.
+#> TRACE [2027-01-01 23:45:42] That is being placed right after the first one.
 log_warn("Some errors might come!")
-#> WARN [2026-12-22 09:23:16] Some errors might come!
+#> WARN [2027-01-01 23:45:42] Some errors might come!
 log_error("This is a problem")
-#> ERROR [2026-12-22 09:23:16] This is a problem
+#> ERROR [2027-01-01 23:45:42] This is a problem
 log_debug("Getting an error is usually bad")
-#> DEBUG [2026-12-22 09:23:16] Getting an error is usually bad
+#> DEBUG [2027-01-01 23:45:42] Getting an error is usually bad
 log_error("This is another problem")
-#> ERROR [2026-12-22 09:23:16] This is another problem
+#> ERROR [2027-01-01 23:45:42] This is another problem
 log_fatal("The last problem.")
-#> FATAL [2026-12-22 09:23:16] The last problem.
+#> FATAL [2027-01-01 23:45:42] The last problem.
 ```

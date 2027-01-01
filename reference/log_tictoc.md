@@ -32,14 +32,14 @@ Thanks to Neal Fultz for the idea and original implementation!
 
 ``` r
 log_tictoc("warming up")
-#> INFO [2026-12-22 09:23:20] global timer tic 0 secs -- warming up
+#> INFO [2027-01-01 23:45:47] global timer tic 0 secs -- warming up
 Sys.sleep(0.1)
 log_tictoc("running")
-#> INFO [2026-12-22 09:23:21] global timer toc 0.1 secs -- running
+#> INFO [2027-01-01 23:45:47] global timer toc 0.1 secs -- running
 Sys.sleep(0.1)
 log_tictoc("running")
-#> INFO [2026-12-22 09:23:21] global timer toc 0.1 secs -- running
+#> INFO [2027-01-01 23:45:47] global timer toc 0.1 secs -- running
 Sys.sleep(runif(1))
 log_tictoc("and running")
-#> INFO [2026-12-22 09:23:22] global timer toc 0.93 secs -- and running
+#> INFO [2027-01-01 23:45:48] global timer toc 0.93 secs -- and running
 ```

@@ -42,5 +42,5 @@ Other log configutation functions:
 ``` r
 log_layout(layout_json())
 log_info(42)
-#> {"time":"2026-12-22 09:23:19","level":"INFO","ns":"global","ans":"global","topenv":"R_GlobalEnv","fn":"eval","node":"runnervmee2he","arch":"x86_64","os_name":"Linux","os_release":"7.0.0-1024-azure","os_version":"#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026","pid":6766,"user":"runner","msg":"42"}
+#> {"time":"2027-01-01 23:45:45","level":"INFO","ns":"global","ans":"global","topenv":"R_GlobalEnv","fn":"eval","node":"ip-10-0-142-146","arch":"x86_64","os_name":"Linux","os_release":"7.0.0-1021-aws","os_version":"#22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026","pid":6517,"user":"runner","msg":"42"}
 ```

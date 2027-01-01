@@ -20,6 +20,6 @@ log_failure(expression)
 log_failure("foobar")
 #> [1] "foobar"
 try(log_failure(foobar))
-#> ERROR [2026-12-22 09:23:19] object 'foobar' not found
+#> ERROR [2027-01-01 23:45:45] object 'foobar' not found
 #> Error in eval(expr, envir) : object 'foobar' not found
 ```
