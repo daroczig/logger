@@ -10,7 +10,7 @@ state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![CRAN](https://www.r-pkg.org/badges/version/logger)](https://cran.r-project.org/package=logger)
 [![Build
-Status](https://github.com/daroczig/logger/workflows/R-CMD-check/badge.svg)](https://github.com/daroczig/logger/actions)
+Status](https://github.com/daroczig/logger/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/daroczig/logger/actions)
 [![Code
 Coverage](https://codecov.io/gh/daroczig/logger/branch/master/graph/badge.svg)](https://app.codecov.io/gh/daroczig/logger)
 [![A Mikata
